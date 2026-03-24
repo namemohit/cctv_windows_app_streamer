@@ -1,0 +1,70 @@
+<UserControl x:Class="CCTVStreamer.Wpf.Views.LiveView"
+             xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+             xmlns:vm="clr-namespace:CCTVStreamer.Wpf.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:LiveViewViewModel}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Sidebar -->
+        <Border Background="#1e293b" BorderBrush="#334155" BorderThickness="0,0,1,0">
+            <StackPanel Margin="10">
+                <TextBlock Text="Active Streams" Foreground="White" FontWeight="Bold" Margin="0,0,0,15"/>
+                
+                <!-- Grouped Camera List (Mocked structure for now) -->
+                <TreeView Background="Transparent" Foreground="White" BorderThickness="0">
+                    <TreeViewItem Header="192.168.1.10 (Dahua NVR)" IsExpanded="True">
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <CheckBox IsChecked="True"/>
+                            <TextBlock Text="Camera 1" Margin="10,0"/>
+                            <Button Content="ⓘ" Background="Transparent" Foreground="#94a3b8"/>
+                        </StackPanel>
+                        <!-- Add more channels here -->
+                    </TreeViewItem>
+                </TreeView>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Grid Area -->
+        <UniformGrid Grid.Column="1" Rows="{Binding GridRows}" Columns="{Binding GridCols}" Margin="5">
+            <ItemsControl ItemsSource="{Binding VisibleChannels}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="{Binding GridRows}" Columns="{Binding GridCols}"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="Black" Margin="2" BorderThickness="1" BorderBrush="#334155">
+                            <Grid>
+                                <!-- Stream Content (Image / WriteableBitmap) -->
+                                <Image Source="{Binding LatestFrame}"/>
+                                
+                                <!-- Overlays -->
+                                <TextBlock Text="{Binding Name}" Foreground="White" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Left" Background="#80000000" Padding="5,2"/>
+                                <Ellipse Width="10" Height="10" Fill="Green" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Right"/>
+                                
+                                <!-- Hover Toolbar (Simplified) -->
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="#80000000" Margin="0,0,0,10" Opacity="0">
+                                    <Button Content="📷" Background="Transparent" Width="30"/>
+                                    <Button Content="⏺" Background="Transparent" Width="30"/>
+                                    <Button Content="⛶" Background="Transparent" Width="30"/>
+                                    <Style TargetType="StackPanel">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Opacity" Value="1"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </UniformGrid>
+    </Grid>
+</UserControl>

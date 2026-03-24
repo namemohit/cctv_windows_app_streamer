@@ -1,0 +1,136 @@
+## [Visual Studio]
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017/2019/2022 cache/options directory
+.vs/
+# Uncomment if you have tasks that create the project's static files in wwwroot
+#wwwroot/lib/
+
+# Visual Studio 2017 auto generated files
+Generated\ Files/
+
+# MSTest test Results
+[Tt]est[Rr]esults/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Build log of MSBuild
+*.bak
+*.log
+*.tgp
+*.tgr
+
+# Visual Studio Native script debugger
+Internal/
+
+# RESharper is a 3rd party add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# JustCode is a 3rd party add-in
+.JustCode
+
+# TeamCity is a build server
+_TeamCity*
+
+# DotCover is a 3rd party add-in
+*.dotCover
+
+# AxoCover is a 3rd party add-in
+.axoCover/*
+!.axoCover/settings.json
+
+# Coverlet is a 3rd party add-in
+*.coverage
+
+# Visual Studio code coverage results
+*.coveragexml
+*.coverage
+*.coverage.json
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web workbench (sass)
+.sass-cache/
+
+# Installshield output folder
+[Ee]xpress/
+
+# DocProject is a documentation generator project
+DocProject/buildhelp/
+DocProject/Help/*.mcgh
+
+# NDRepend is a static analysis tool
+NDependOut/
+
+# Visual Studio Professional 2015/2017/2019/2022 Post-build event plugin
+VisualStudioProjectSuggestions.xml
+
+# The SQL Server shelf file
+*.sw5
+
+# NRECO VS tool generate files
+*.nreco
+
+# IWork.Jira.VSAddin for Jira
+Compseller.IWork.Jira.AddIn.vshost.exe.config
+
+# External libraries (depend on your project)
+# lib/
+
+# Library extensions
+*.dll
+*.exe
+*.pdb
+
+# Local Config files
+appsettings.local.json
+
+# Linux-specific files
+*~
+
+# Mac-specific files
+.DS_Store
+
+# JetBrains Rider
+.idea/
+*.sln.iml

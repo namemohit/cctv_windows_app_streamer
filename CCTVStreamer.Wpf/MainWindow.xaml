@@ -1,0 +1,40 @@
+<Window x:Class="CCTVStreamer.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+        xmlns:vm="clr-namespace:CCTVStreamer.Wpf.ViewModels"
+        xmlns:Views="clr-namespace:CCTVStreamer.Wpf.Views"
+        Title="YantrAI CCTV Streamer" Height="768" Width="1366"
+        Background="{StaticResource BackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DiscoveryViewModel}">
+            <Views:DiscoveryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LiveViewViewModel}">
+            <Views:LiveView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <TextBlock Text="Settings View Placeholder" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </DataTemplate>
+        
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Navigation Tab Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#1e293b" Margin="0,0,0,10">
+            <Button Content="DISCOVER" Margin="10" Command="{Binding ShowDiscoveryCommand}" Background="Transparent"/>
+            <Button Content="LIVE VIEW" Margin="10" Command="{Binding ShowLiveViewCommand}" Background="Transparent"/>
+            <TextBlock Text="|" VerticalAlignment="Center" Foreground="White" Opacity="0.3"/>
+            <Button Content="⚙" Margin="10" Command="{Binding ShowSettingsCommand}" Background="Transparent"/>
+        </StackPanel>
+
+        <!-- Main Content Area -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+    </Grid>
+</Window>
